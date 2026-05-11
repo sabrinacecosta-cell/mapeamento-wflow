@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapeamento Financeiro — WFLOW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #ECEAE6;
+  --surface:   #F4F2EE;
+  --card:      #FFFFFF;
+  --card2:     #F5F1EB;
+  --gold:      #D05510;
+  --gold-l:    #E06820;
+  --gold-d:    #A84008;
+  --gold-dim:  rgba(208,85,16,0.08);
+  --gold-glow: rgba(208,85,16,0.15);
+  --white:     #FFFFFF;
+  --text:      #1C1814;
+  --muted:     #5C5248;
+  --dim:       #9A908A;
+  --line:      rgba(0,0,0,0.12);
+  --line-f:    rgba(208,85,16,0.45);
+  --ibg:       rgba(0,0,0,0.04);
+  --ibg-f:     rgba(0,0,0,0.07);
+  --danger:    #C0402A;
+  --serif:     'Cormorant Garamond', Georgia, serif;
+  --sans:      'DM Sans', system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+#app{
+  max-width:720px;
+  margin:0 auto;
+  padding:0 20px 80px;
+}
+
+/* ── SCREENS ── */
+.screen{display:none}
+.screen.on{display:block;animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── INTRO ── */
+.intro{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:56px 0 0;
+}
+.intro-logo{
+  font-family:var(--serif);
+  font-size:13px;
+  letter-spacing:.12em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.intro-dot{
+  width:40px;
+  height:1px;
+  background:var(--gold);
+  margin:0 auto 28px;
+  opacity:.5;
+}
+.intro-title{
+  font-family:var(--serif);
+  font-size:52px;
+  font-weight:700;
+  color:var(--text);
+  line-height:1.05;
+  letter-spacing:-.02em;
+  margin-bottom:20px;
+}
+.intro-lead{
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.75;
+  max-width:500px;
+  margin-bottom:32px;
+}
+.intro-lead strong{color:var(--text);font-weight:500}
+.callout{
+  border-left:2px solid var(--gold);
+  background:var(--gold-dim);
+  padding:16px 20px;
+  text-align:left;
+  border-radius:0 8px 8px 0;
+  max-width:560px;
+  width:100%;
+  margin-bottom:36px;
+}
+.callout p{font-size:14px;line-height:1.75;color:var(--text)}
+.callout strong{color:var(--gold);font-weight:500}
+.feat-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  max-width:560px;
+  width:100%;
+  margin-bottom:32px;
+}
+.feat{
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:18px;
+  border-radius:10px;
+  text-align:left;
+}
+.feat-icon{font-size:20px;margin-bottom:10px;display:block}
+.feat-title{
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:6px;
+}
+.feat-desc{font-size:13px;color:var(--muted);line-height:1.55}
+.intro-meta{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:32px;
+  line-height:1.6;
+}
+.intro-meta strong{color:var(--text)}
+
+/* ── HEADER ── */
+.form-header{
+  padding:32px 0 0;
+}
+.header-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom:28px;
+}
+.h-logo{
+  font-family:var(--serif);
+  font-size:13px;
+  letter-spacing:.12em;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+.h-xp{
+  font-size:11px;
+  color:var(--dim);
+  letter-spacing:.05em;
+}
+/* progress */
+.progress{
+  display:flex;
+  align-items:flex-start;
+  margin-bottom:36px;
+}
+.prog-item{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+}
+.prog-item:not(:last-child)::after{
+  content:'';
+  position:absolute;
+  top:15px;
+  left:50%;
+  width:100%;
+  height:1px;
+  background:var(--dim);
+  z-index:0;
+}
+.prog-item.done:not(:last-child)::after,
+.prog-item.active:not(:last-child)::after{
+  background:var(--gold);
+}
+.prog-num{
+  width:30px;height:30px;
+  border-radius:50%;
+  border:1.5px solid var(--dim);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:500;
+  color:var(--dim);
+  background:var(--bg);
+  position:relative;z-index:1;
+  transition:all .3s;
+}
+.prog-item.active .prog-num{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.prog-item.done .prog-num{border-color:var(--gold);background:var(--gold);color:#FFFFFF}
+.prog-label{
+  font-size:10px;
+  color:var(--dim);
+  margin-top:6px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  text-align:center;
+  line-height:1.3;
+}
+.prog-item.active .prog-label{color:var(--gold)}
+.prog-item.done .prog-label{color:var(--muted)}
+
+/* ── SECTION TITLES ── */
+.sec-title{
+  font-family:var(--serif);
+  font-size:40px;font-weight:700;
+  color:var(--text);
+  margin-bottom:6px;
+  letter-spacing:-.02em;
+  line-height:1.05;
+}
+.sec-sub{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6}
+.sec-divider{
+  font-size:10px;font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  border-bottom:1px solid var(--line);
+  padding-bottom:8px;
+  margin:28px 0 20px;
+}
+.sec-divider:first-of-type{margin-top:0}
+
+/* ── FIELDS ── */
+.fg{display:grid;gap:14px;margin-bottom:14px}
+.fg-2{grid-template-columns:1fr 1fr}
+.fg-3{grid-template-columns:1fr 1fr 1fr}
+.fg-1{grid-template-columns:1fr}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{
+  font-size:10px;font-weight:500;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.f label .r{color:var(--gold);margin-left:2px}
+.f input,.f select,.f textarea{
+  background:var(--ibg);
+  border:1px solid var(--line);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:14px;
+  padding:11px 14px;
+  border-radius:7px;
+  outline:none;
+  transition:border-color .2s,background .2s;
+  -webkit-appearance:none;
+  width:100%;
+}
+.f input::placeholder{color:var(--dim)}
+.f input:focus,.f select:focus,.f textarea:focus{
+  border-color:var(--line-f);
+  background:var(--ibg-f);
+}
+.f select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' fill='none'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23D05510' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 13px center;
+  padding-right:34px;
+  cursor:pointer;
+}
+.f select option{background:#FFFFFF;color:#1C1814}
+.f textarea{resize:vertical;min-height:80px}
+
+/* radio toggle */
+.rtoggle{display:flex;gap:8px}
+.ropt{
+  flex:1;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  cursor:pointer;
+  font-size:14px;
+  color:var(--muted);
+  background:var(--ibg);
+  transition:all .2s;
+  user-select:none;
+}
+.ropt input{position:absolute;opacity:0;pointer-events:none}
+.ropt.sel{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.ropt-dot{
+  width:14px;height:14px;
+  border-radius:50%;
+  border:1.5px solid currentColor;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.ropt.sel .ropt-dot::after{
+  content:'';
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--gold);
+}
+
+/* ── DYNAMIC ROWS ── */
+.dyn-section{margin-bottom:16px}
+.dyn-row{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:14px 40px 14px 14px;
+  margin-bottom:8px;
+  position:relative;
+}
+.dyn-row .drow-grid{display:grid;gap:10px}
+.del-btn{
+  position:absolute;top:10px;right:10px;
+  width:24px;height:24px;
+  border-radius:50%;
+  background:transparent;
+  border:1px solid var(--dim);
+  color:var(--dim);
+  font-size:15px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+  line-height:1;
+  padding-bottom:1px;
+}
+.del-btn:hover{border-color:var(--danger);color:var(--danger)}
+.add-row-btn{
+  display:flex;align-items:center;gap:9px;
+  background:transparent;border:none;
+  color:var(--gold);
+  font-family:var(--sans);font-size:13px;
+  cursor:pointer;padding:8px 0;
+  transition:opacity .2s;
+}
+.add-row-btn:hover{opacity:.7}
+.add-row-btn .plus{
+  width:24px;height:24px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;line-height:1;flex-shrink:0;
+}
+.empty-note{
+  font-size:13px;color:var(--dim);
+  padding:16px;text-align:center;
+  border:1px dashed var(--dim);
+  border-radius:8px;margin-bottom:8px;
+}
+
+/* ── TOTALS ── */
+.totals-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 16px;
+  background:var(--gold-dim);
+  border:1px solid var(--line);
+  border-radius:7px;
+  margin-top:4px;
+}
+.tot-lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tot-val{font-family:var(--serif);font-size:22px;color:var(--gold)}
+
+/* ── SALDO ── */
+.saldo-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 16px;
+  background:var(--card2);
+  border:1px solid var(--line);
+  border-radius:7px;
+  margin-top:10px;
+}
+.saldo-lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.saldo-val{font-family:var(--serif);font-size:24px;color:var(--white)}
+.saldo-val.pos{color:#6DB88A}
+.saldo-val.neg{color:var(--danger)}
+
+/* ── PATRIMÔNIO TABS ── */
+.pat-tabs{
+  display:flex;
+  border-bottom:1px solid var(--line);
+  margin-bottom:24px;
+  overflow-x:auto;
+  gap:0;
+}
+.pat-tab{
+  padding:10px 18px;
+  font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--dim);
+  cursor:pointer;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  transition:all .2s;
+  background:transparent;
+  border-top:none;border-left:none;border-right:none;
+  font-family:var(--sans);
+}
+.pat-tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.pat-panel{display:none}
+.pat-panel.on{display:block}
+
+/* ── NAV ── */
+#nav-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:28px;margin-top:12px;
+  border-top:1px solid var(--line);
+}
+.step-counter{font-size:12px;color:var(--dim);letter-spacing:.04em}
+
+/* ── BUTTONS ── */
+.btn{
+  padding:12px 32px;
+  border-radius:7px;
+  font-family:var(--sans);
+  font-size:14px;font-weight:500;
+  letter-spacing:.03em;
+  cursor:pointer;
+  transition:all .2s;
+  border:none;outline:none;
+}
+.btn-gold{background:var(--gold);color:#FFFFFF}
+.btn-gold:hover{background:var(--gold-l)}
+.btn-ghost{
+  background:transparent;
+  border:1.5px solid var(--line);
+  color:var(--muted);
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-start{
+  background:var(--gold);color:var(--bg);
+  padding:16px 56px;font-size:15px;
+  border-radius:7px;border:none;
+  cursor:pointer;transition:background .2s;
+  display:inline-block;
+  font-family:var(--sans);font-weight:500;
+  letter-spacing:.03em;
+}
+.btn-start:hover{background:var(--gold-l)}
+
+/* ── COMPLETION ── */
+.completion{
+  text-align:center;
+  padding:56px 0;
+}
+.check-ring{
+  width:70px;height:70px;
+  border-radius:50%;
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;
+  margin:0 auto 24px;
+  color:var(--gold);
+}
+.comp-title{
+  font-family:var(--serif);
+  font-size:40px;font-weight:700;
+  color:var(--text);
+  margin-bottom:10px;
+}
+.comp-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:420px;margin:0 auto 36px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:520px){
+  .fg-2,.fg-3{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .intro-title{font-size:34px}
+  .pat-tab{font-size:10px;padding:8px 12px}
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--dim);border-radius:3px}
+
+/* footer */
+.form-footer{
+  text-align:center;
+  padding:28px 0 0;
+  border-top:1px solid var(--line);
+  margin-top:32px;
+}
+.form-footer p{font-size:11px;color:var(--dim);line-height:1.6}
+
+/* ── PDF VIEW ── */
+#pdf-view{display:none}
+
+/* ── PRINT ── */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#fff!important;margin:0;padding:0}
+  #app{display:none!important}
+  #pdf-view{display:block!important}
+  .pdf-page-break{page-break-before:always}
+}
+.pdf-page{
+  font-family:'DM Sans',Arial,sans-serif;
+  color:#1A1714;background:#fff;
+  padding:36px 48px;
+  max-width:860px;margin:0 auto;
+  font-size:11px;line-height:1.55;
+}
+.pdf-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-bottom:14px;
+  border-bottom:2.5px solid #D05510;
+  margin-bottom:22px;
+}
+.pdf-logo{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:24px;font-weight:600;
+  letter-spacing:.12em;color:#1A1714;
+}
+.pdf-tagline{font-size:9px;color:#8C8070;margin-top:3px;letter-spacing:.06em}
+.pdf-meta{font-size:10px;color:#6B5F4E;text-align:right;line-height:1.7}
+.pdf-meta strong{color:#1A1714}
+.pdf-section{margin-bottom:20px;break-inside:avoid}
+.pdf-sec-title{
+  font-size:9px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:#D05510;
+  border-bottom:1px solid #E8E4DE;
+  padding-bottom:5px;margin-bottom:11px;
+}
+.pdf-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 24px}
+.pdf-grid.g3{grid-template-columns:1fr 1fr 1fr}
+.pdf-field label{
+  display:block;font-size:9px;color:#8C8070;
+  margin-bottom:1px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.06em;
+}
+.pdf-field span{font-size:11px;color:#1A1714}
+.pdf-table{width:100%;border-collapse:collapse;font-size:10px}
+.pdf-table th{
+  font-size:9px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:#8C8070;
+  padding:5px 8px;border-bottom:1.5px solid #E8E4DE;text-align:left;
+}
+.pdf-table td{padding:5px 8px;border-bottom:1px solid #F5F0EA;color:#1A1714}
+.pdf-table tr:last-child td{border-bottom:none}
+.pdf-table tr:nth-child(even) td{background:#FFFAF7}
+.pdf-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 10px;background:#FFF3EE;margin-top:4px;
+  border-left:3px solid #D05510;
+}
+.pdf-total-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#8C8070}
+.pdf-total-val{font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;color:#D05510;font-weight:600}
+.pdf-saldo{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 12px;background:#FFF0E8;margin-top:6px;
+  border:1px solid #F0C8B0;
+}
+.pdf-footer{
+  margin-top:28px;padding-top:10px;
+  border-top:1px solid #E8E4DE;
+  font-size:8px;color:#B0A898;line-height:1.7;
+}
+.pdf-empty{font-size:10px;color:#B0A898;font-style:italic}
+
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ══════════════════════════════════════════
+     SCREEN 0 — INTRO
+══════════════════════════════════════════ -->
+<div class="screen" id="s0">
+<div class="intro">
+
+  <div class="intro-logo">WFLOW</div>
+  <div class="intro-dot"></div>
+
+  <h1 class="intro-title">Mapeamento<br>Financeiro</h1>
+
+  <p class="intro-lead">
+    Seja bem-vindo ao seu <strong>Mapeamento Financeiro Personalizado</strong>. Este formulário foi desenvolvido para que seu assessor compreenda completamente a sua realidade financeira — renda, despesas, patrimônio, objetivos e sonhos de vida.
+  </p>
+
+  <div class="callout">
+    <p>Com base nas suas respostas, será construída uma <strong>análise detalhada da sua vida financeira</strong>, considerando seus objetivos de curto, médio e longo prazo — da formação de reservas à aposentadoria planejada — sempre aliada a uma carteira de investimentos <strong>aderente ao seu perfil de investidor</strong>.</p>
+  </div>
+
+  <p style="font-size:13px;color:var(--muted);margin-bottom:28px">Quanto mais completas forem suas respostas, mais precisa será a estratégia elaborada para você. <br>Estimativas são bem-vindas.</p>
+
+  <div class="feat-grid">
+    <div class="feat">
+      <span class="feat-icon">🔒</span>
+      <div class="feat-title">Sigilo Total</div>
+      <div class="feat-desc">Suas informações são tratadas com absoluta confidencialidade.</div>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">🎯</span>
+      <div class="feat-title">Foco nos Objetivos</div>
+      <div class="feat-desc">O planejamento é construído em torno do que importa para você.</div>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">📊</span>
+      <div class="feat-title">Análise Personalizada</div>
+      <div class="feat-desc">Estratégias alinhadas ao seu perfil e momento de vida.</div>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">🤝</span>
+      <div class="feat-title">Acompanhamento Contínuo</div>
+      <div class="feat-desc">Seu assessor estará ao lado em cada etapa do caminho.</div>
+    </div>
+  </div>
+
+  <p class="intro-meta">
+    O preenchimento leva em média <strong>10 a 15 minutos</strong> e está dividido em <strong>5 etapas</strong>:<br>
+    dados pessoais, estrutura familiar, objetivos, rendas e despesas, e patrimônio.
+  </p>
+
+  <button class="btn-start" onclick="startForm()">Começar meu mapeamento &nbsp;→</button>
+
+  <div class="form-footer" style="margin-top:40px;padding-bottom:20px">
+    <p>Credenciada à XP Investimentos &nbsp;·&nbsp; WFLOW Assessoria de Investimentos<br>CNPJ 15.105.235/0001-15 &nbsp;·&nbsp; Registrada na CVM — Res. 178/23</p>
+  </div>
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     FORM WRAPPER — visible on steps 1-5
+══════════════════════════════════════════ -->
+<div id="form-wrap" style="display:none">
+
+  <!-- Header -->
+  <div class="form-header">
+    <div class="header-top">
+      <span class="h-logo">WFLOW</span>
+      <span class="h-xp">Credenciada à XP Investimentos</span>
+    </div>
+    <div class="progress" id="progress">
+      <div class="prog-item" id="pi1">
+        <div class="prog-num">1</div>
+        <div class="prog-label">Dados<br>Pessoais</div>
+      </div>
+      <div class="prog-item" id="pi2">
+        <div class="prog-num">2</div>
+        <div class="prog-label">Estrutura<br>Familiar</div>
+      </div>
+      <div class="prog-item" id="pi3">
+        <div class="prog-num">3</div>
+        <div class="prog-label">Objetivos</div>
+      </div>
+      <div class="prog-item" id="pi4">
+        <div class="prog-num">4</div>
+        <div class="prog-label">Rendas e<br>Despesas</div>
+      </div>
+      <div class="prog-item" id="pi5">
+        <div class="prog-num">5</div>
+        <div class="prog-label">Patrimônio</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────
+       STEP 1 — DADOS PESSOAIS
+  ───────────────────────────────────── -->
+  <div class="screen" id="s1">
+    <h2 class="sec-title">Dados Pessoais</h2>
+    <p class="sec-sub">Informações básicas que permitem identificar e conhecer você como pessoa.</p>
+
+    <div class="fg fg-2">
+      <div class="f">
+        <label>Nome Completo <span class="r">*</span></label>
+        <input type="text" id="nome" placeholder="Seu nome completo">
+      </div>
+      <div class="f">
+        <label>CPF <span class="r">*</span></label>
+        <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)">
+      </div>
+    </div>
+
+    <div class="fg fg-3">
+      <div class="f">
+        <label>Data de Nascimento <span class="r">*</span></label>
+        <input type="date" id="nasc">
+      </div>
+      <div class="f">
+        <label>Celular <span class="r">*</span></label>
+        <input type="tel" id="cel" placeholder="(00) 00000-0000" maxlength="15" oninput="maskPhone(this)">
+      </div>
+      <div class="f">
+        <label>E-mail <span class="r">*</span></label>
+        <input type="email" id="email" placeholder="seu@email.com">
+      </div>
+    </div>
+
+    <div class="fg fg-2">
+      <div class="f">
+        <label>Profissão / Ocupação</label>
+        <input type="text" id="prof" placeholder="Ex: Empresário, Médico, Engenheiro…">
+      </div>
+      <div class="f">
+        <label>Estado Civil</label>
+        <select id="ecivil" onchange="toggleRegime()">
+          <option value="">Selecione</option>
+          <option>Solteiro(a)</option>
+          <option>Casado(a)</option>
+          <option>União Estável</option>
+          <option>Divorciado(a)</option>
+          <option>Viúvo(a)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fg fg-1" id="regime-wrap" style="display:none">
+      <div class="f">
+        <label>Regime de Bens</label>
+        <select id="regime">
+          <option value="">Selecione</option>
+          <option>Comunhão Parcial de Bens</option>
+          <option>Comunhão Universal de Bens</option>
+          <option>Separação Total de Bens</option>
+          <option>Participação Final nos Aquestos</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fg fg-2">
+      <div class="f">
+        <label>Dupla Cidadania</label>
+        <div class="rtoggle">
+          <label class="ropt" onclick="selRadio('cidadania','Sim',this)"><input type="radio" name="cidadania" value="Sim"><span class="ropt-dot"></span>Sim</label>
+          <label class="ropt sel" onclick="selRadio('cidadania','Não',this)"><input type="radio" name="cidadania" value="Não" checked><span class="ropt-dot"></span>Não</label>
+        </div>
+      </div>
+      <div class="f">
+        <label>Saída Fiscal do Brasil</label>
+        <div class="rtoggle">
+          <label class="ropt" onclick="selRadio('saida','Sim',this)"><input type="radio" name="saida" value="Sim"><span class="ropt-dot"></span>Sim</label>
+          <label class="ropt sel" onclick="selRadio('saida','Não',this)"><input type="radio" name="saida" value="Não" checked><span class="ropt-dot"></span>Não</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="fg fg-2">
+      <div class="f">
+        <label>Esporte Favorito</label>
+        <input type="text" id="esporte" placeholder="Ex: Futebol, Tênis, Corrida…">
+      </div>
+      <div class="f">
+        <label>Principal Hobby</label>
+        <input type="text" id="hobby" placeholder="Ex: Viagem, Leitura, Gastronomia…">
+      </div>
+    </div>
+  </div><!-- /s1 -->
+
+
+  <!-- ─────────────────────────────────────
+       STEP 2 — ESTRUTURA FAMILIAR
+  ───────────────────────────────────── -->
+  <div class="screen" id="s2">
+    <h2 class="sec-title">Estrutura Familiar</h2>
+    <p class="sec-sub">Informe os membros da sua família, cônjuge ou dependentes relevantes para o planejamento.</p>
+
+    <div class="sec-divider">Membros da família</div>
+
+    <div class="dyn-section" id="familia-list">
+      <!-- rows injected here -->
+    </div>
+    <div class="empty-note" id="familia-empty">Nenhum membro adicionado.</div>
+
+    <button class="add-row-btn" onclick="addFamilia()">
+      <span class="plus">+</span> Adicionar membro
+    </button>
+  </div><!-- /s2 -->
+
+
+  <!-- ─────────────────────────────────────
+       STEP 3 — OBJETIVOS
+  ───────────────────────────────────── -->
+  <div class="screen" id="s3">
+    <h2 class="sec-title">Objetivos</h2>
+    <p class="sec-sub">Seu planejamento financeiro é construído em torno do que você quer alcançar.</p>
+
+    <div class="sec-divider">Aposentadoria</div>
+
+    <div class="fg fg-3">
+      <div class="f">
+        <label>Idade pretendida</label>
+        <input type="number" id="apos-idade" placeholder="Ex: 60" min="30" max="99">
+      </div>
+      <div class="f">
+        <label>Renda mensal desejada (R$)</label>
+        <input type="text" id="apos-renda" placeholder="Ex: 15.000,00" oninput="maskCurrency(this)">
+      </div>
+      <div class="f">
+        <label>Expectativa de vida</label>
+        <input type="number" id="apos-vida" placeholder="Ex: 90" min="60" max="120">
+      </div>
+    </div>
+
+    <div class="sec-divider">Objetivos Secundários</div>
+
+    <div class="dyn-section" id="obj-list"></div>
+    <div class="empty-note" id="obj-empty">Nenhum objetivo adicionado.</div>
+
+    <button class="add-row-btn" onclick="addObjetivo()">
+      <span class="plus">+</span> Adicionar objetivo
+    </button>
+  </div><!-- /s3 -->
+
+
+  <!-- ─────────────────────────────────────
+       STEP 4 — RENDAS E DESPESAS
+  ───────────────────────────────────── -->
+  <div class="screen" id="s4">
+    <h2 class="sec-title">Rendas e Despesas</h2>
+    <p class="sec-sub">Mapeamento do fluxo de caixa mensal. Base para o cálculo da sua capacidade de investimento.</p>
+
+    <div class="sec-divider">Rendas Mensais</div>
+
+    <div class="dyn-section" id="renda-list"></div>
+    <div class="empty-note" id="renda-empty">Nenhuma renda adicionada.</div>
+    <button class="add-row-btn" onclick="addRenda()">
+      <span class="plus">+</span> Adicionar renda
+    </button>
+
+    <div class="totals-bar" id="renda-total-bar" style="margin-top:12px">
+      <span class="tot-lbl">Total de Rendas</span>
+      <span class="tot-val" id="renda-total">R$ 0,00</span>
+    </div>
+
+    <div class="sec-divider">Despesas Mensais</div>
+
+    <div class="dyn-section" id="desp-list"></div>
+    <div class="empty-note" id="desp-empty">Nenhuma despesa adicionada.</div>
+    <button class="add-row-btn" onclick="addDespesa()">
+      <span class="plus">+</span> Adicionar despesa
+    </button>
+
+    <div class="totals-bar" id="desp-total-bar" style="margin-top:12px">
+      <span class="tot-lbl">Total de Despesas</span>
+      <span class="tot-val" id="desp-total">R$ 0,00</span>
+    </div>
+
+    <div class="saldo-bar">
+      <span class="saldo-lbl">Saldo Mensal Estimado</span>
+      <span class="saldo-val" id="saldo-val">R$ 0,00</span>
+    </div>
+  </div><!-- /s4 -->
+
+
+  <!-- ─────────────────────────────────────
+       STEP 5 — PATRIMÔNIO
+  ───────────────────────────────────── -->
+  <div class="screen" id="s5">
+    <h2 class="sec-title">Patrimônio</h2>
+    <p class="sec-sub">Declaração dos seus ativos e investimentos para construção do balanço patrimonial.</p>
+
+    <div class="pat-tabs">
+      <button class="pat-tab on" onclick="switchTab('inv-nac')">Inv. Nacionais</button>
+      <button class="pat-tab" onclick="switchTab('inv-glo')">Inv. Globais</button>
+      <button class="pat-tab" onclick="switchTab('imoveis')">Imóveis</button>
+      <button class="pat-tab" onclick="switchTab('veiculos')">Veículos</button>
+      <button class="pat-tab" onclick="switchTab('societarias')">Participações</button>
+    </div>
+
+    <!-- Investimentos Nacionais -->
+    <div class="pat-panel on" id="pat-inv-nac">
+      <div class="dyn-section" id="invnac-list"></div>
+      <div class="empty-note" id="invnac-empty">Nenhum investimento informado.</div>
+      <button class="add-row-btn" onclick="addInvNac()">
+        <span class="plus">+</span> Adicionar investimento
+      </button>
+      <div class="totals-bar" style="margin-top:12px">
+        <span class="tot-lbl">Total Investimentos Nacionais</span>
+        <span class="tot-val" id="invnac-total">R$ 0,00</span>
+      </div>
+    </div>
+
+    <!-- Investimentos Globais -->
+    <div class="pat-panel" id="pat-inv-glo">
+      <div class="dyn-section" id="invglo-list"></div>
+      <div class="empty-note" id="invglo-empty">Nenhum investimento informado.</div>
+      <button class="add-row-btn" onclick="addInvGlo()">
+        <span class="plus">+</span> Adicionar investimento global
+      </button>
+    </div>
+
+    <!-- Imóveis -->
+    <div class="pat-panel" id="pat-imoveis">
+      <div class="dyn-section" id="imovel-list"></div>
+      <div class="empty-note" id="imovel-empty">Nenhum imóvel informado.</div>
+      <button class="add-row-btn" onclick="addImovel()">
+        <span class="plus">+</span> Adicionar imóvel
+      </button>
+      <div class="totals-bar" style="margin-top:12px">
+        <span class="tot-lbl">Total em Imóveis</span>
+        <span class="tot-val" id="imovel-total">R$ 0,00</span>
+      </div>
+    </div>
+
+    <!-- Veículos -->
+    <div class="pat-panel" id="pat-veiculos">
+      <div class="dyn-section" id="veiculo-list"></div>
+      <div class="empty-note" id="veiculo-empty">Nenhum veículo informado.</div>
+      <button class="add-row-btn" onclick="addVeiculo()">
+        <span class="plus">+</span> Adicionar veículo
+      </button>
+    </div>
+
+    <!-- Participações Societárias -->
+    <div class="pat-panel" id="pat-societarias">
+      <div class="dyn-section" id="soc-list"></div>
+      <div class="empty-note" id="soc-empty">Nenhuma participação informada.</div>
+      <button class="add-row-btn" onclick="addSocietaria()">
+        <span class="plus">+</span> Adicionar participação
+      </button>
+    </div>
+
+  </div><!-- /s5 -->
+
+
+  <!-- ── NAV BAR ── -->
+  <div id="nav-bar">
+    <button class="btn btn-ghost" id="btn-prev" onclick="prevStep()">← Anterior</button>
+    <span class="step-counter" id="step-counter">Etapa 1 de 5</span>
+    <button class="btn btn-gold" id="btn-next" onclick="nextStep()">Próximo →</button>
+  </div>
+
+</div><!-- /form-wrap -->
+
+
+<!-- ══════════════════════════════════════════
+     SCREEN 6 — ENVIANDO
+══════════════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="completion">
+    <div class="check-ring" style="border-color:var(--gold);color:var(--gold);animation:spin 1s linear infinite;font-size:32px">↻</div>
+    <h2 class="comp-title">Enviando mapeamento…</h2>
+    <p class="comp-sub">Estamos enviando suas informações ao seu assessor. Aguarde um instante.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 7 — SUCESSO
+══════════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="completion">
+    <div class="check-ring">✓</div>
+    <h2 class="comp-title">Mapeamento enviado!</h2>
+    <p class="comp-sub">Seu mapeamento financeiro foi enviado automaticamente ao seu assessor WFLOW. Em breve ele entrará em contato para iniciar seu planejamento personalizado.</p>
+
+    <div style="background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;max-width:440px;margin:0 auto 32px;text-align:left">
+      <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Resumo enviado</div>
+      <div id="resumo-dados" style="font-size:13px;color:var(--text);line-height:2.1"></div>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="gerarPDF()" style="font-size:14px;padding:13px 36px">
+        ↓ &nbsp;Salvar minha cópia em PDF
+      </button>
+      <button class="btn btn-ghost" onclick="location.reload()" style="font-size:13px">
+        Preencher novamente
+      </button>
+    </div>
+  </div>
+  <div class="form-footer">
+    <p>Credenciada à XP Investimentos &nbsp;·&nbsp; WFLOW Assessoria de Investimentos<br>CNPJ 15.105.235/0001-15 &nbsp;·&nbsp; wflow@wflowinvest.com.br &nbsp;·&nbsp; (11) 3044-1199</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN 8 — ERRO
+══════════════════════════════════════════ -->
+<div class="screen" id="s8">
+  <div class="completion">
+    <div class="check-ring" style="border-color:var(--danger);color:var(--danger)">!</div>
+    <h2 class="comp-title" style="color:var(--danger)">Falha no envio</h2>
+    <p class="comp-sub">Não foi possível enviar automaticamente. Por favor, baixe o PDF e envie manualmente ao seu assessor.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="gerarPDF()" style="font-size:14px;padding:13px 36px">
+        ↓ &nbsp;Baixar PDF para envio manual
+      </button>
+      <button class="btn btn-ghost" onclick="retrySend()" style="font-size:13px">
+        Tentar novamente
+      </button>
+    </div>
+    <p id="err-msg" style="font-size:12px;color:var(--muted);margin-top:16px"></p>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<!-- PDF VIEW — only visible on print -->
+<div id="pdf-view"></div>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+</style>
+
+<script>
+/* ══════════════════════════════════════════
+   ╔═══════════════════════════════════════╗
+   ║  CONFIGURAÇÃO — preencha antes de     ║
+   ║  distribuir o formulário              ║
+   ╠═══════════════════════════════════════╣
+   ║  1. Crie conta em emailjs.com         ║
+   ║  2. Adicione um Email Service         ║
+   ║  3. Crie um Template com variáveis:   ║
+   ║     {{to_email}} {{client_name}}      ║
+   ║     {{client_email}} {{html_content}} ║
+   ║  4. Cole os IDs abaixo               ║
+   ╚═══════════════════════════════════════╝
+══════════════════════════════════════════ */
+const CONFIG = {
+  EMAILJS_PUBLIC_KEY:  'SUA_CHAVE_PUBLICA',   // Account → API Keys
+  EMAILJS_SERVICE_ID:  'SEU_SERVICE_ID',       // Email Services → Service ID
+  EMAILJS_TEMPLATE_ID: 'SEU_TEMPLATE_ID',      // Email Templates → Template ID
+  ASSESSOR_EMAIL:      'wflow@wflowinvest.com.br'
+};
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+let step = 0;
+const TOTAL_STEPS = 5;
+
+/* counters for unique IDs */
+const counters = {};
+function uid(prefix){
+  counters[prefix] = (counters[prefix]||0)+1;
+  return prefix+'-'+counters[prefix];
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+function showScreen(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  const el = document.getElementById('s'+n);
+  if(el) el.classList.add('on');
+
+  const wrap = document.getElementById('form-wrap');
+  if(n>=1 && n<=5){
+    wrap.style.display='block';
+    updateProgress(n);
+    document.getElementById('step-counter').textContent='Etapa '+n+' de '+TOTAL_STEPS;
+    document.getElementById('btn-prev').style.visibility = n===1?'hidden':'visible';
+    document.getElementById('btn-next').textContent = n===5?'Concluir ✓':'Próximo →';
+  } else {
+    wrap.style.display='none';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function startForm(){
+  step=1;
+  showScreen(1);
+}
+
+function nextStep(){
+  if(step<TOTAL_STEPS){ step++; showScreen(step); }
+  else { finish(); }
+}
+
+function prevStep(){
+  if(step>1){ step--; showScreen(step); }
+}
+
+async function finish(){
+  /* 1. Gera o PDF — isolado, falha aqui não bloqueia nada */
+  try { buildPDF(); } catch(e){ console.error('buildPDF error:', e); }
+
+  showScreen(6); // loading spinner
+
+  const nome  = getVal('nome');
+  const email = getVal('email');
+  const htmlContent = document.getElementById('pdf-view').innerHTML;
+
+  /* 2. EmailJS — só tenta se estiver configurado */
+  const emailConfigured =
+    CONFIG.EMAILJS_PUBLIC_KEY  !== 'SUA_CHAVE_PUBLICA' &&
+    CONFIG.EMAILJS_SERVICE_ID  !== 'SEU_SERVICE_ID'    &&
+    CONFIG.EMAILJS_TEMPLATE_ID !== 'SEU_TEMPLATE_ID';
+
+  if(!emailConfigured){
+    /* Modo desenvolvimento: pula envio e vai direto para sucesso */
+    showScreen(7);
+    return;
+  }
+
+  try {
+    emailjs.init(CONFIG.EMAILJS_PUBLIC_KEY);
+    await emailjs.send(CONFIG.EMAILJS_SERVICE_ID, CONFIG.EMAILJS_TEMPLATE_ID, {
+      to_email:     CONFIG.ASSESSOR_EMAIL,
+      client_name:  nome,
+      client_email: email,
+      html_content: htmlContent,
+      data:         new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})
+    });
+    showScreen(7); // sucesso
+  } catch(err){
+    document.getElementById('err-msg').textContent =
+      'Detalhe: ' + (err?.text || err?.message || JSON.stringify(err));
+    showScreen(8); // erro de envio — PDF ainda pode ser baixado
+  }
+}
+
+function retrySend(){ finish(); }
+
+/* Gera e abre o PDF — com timeout para garantir render */
+function gerarPDF(){
+  try { buildPDF(); } catch(e){ console.error('buildPDF error:', e); }
+  setTimeout(() => window.print(), 300);
+}
+
+/* ══════════════════════════════════════════
+   PROGRESS
+══════════════════════════════════════════ */
+function updateProgress(active){
+  for(let i=1;i<=5;i++){
+    const pi = document.getElementById('pi'+i);
+    pi.classList.remove('active','done');
+    if(i<active) pi.classList.add('done');
+    else if(i===active) pi.classList.add('active');
+  }
+}
+
+/* ══════════════════════════════════════════
+   MASKS
+══════════════════════════════════════════ */
+function maskCPF(el){
+  let v=el.value.replace(/\D/g,'');
+  if(v.length>11)v=v.slice(0,11);
+  v=v.replace(/(\d{3})(\d)/,'$1.$2')
+     .replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3')
+     .replace(/(\d{3})\.(\d{3})\.(\d{3})(\d{1,2})$/,'$1.$2.$3-$4');
+  el.value=v;
+}
+function maskPhone(el){
+  let v=el.value.replace(/\D/g,'');
+  if(v.length>11)v=v.slice(0,11);
+  if(v.length<=10) v=v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+  else v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
+  el.value=v;
+}
+function maskCurrency(el){
+  let v=el.value.replace(/\D/g,'');
+  if(!v){el.value='';return;}
+  v=(parseInt(v,10)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  el.value=v;
+}
+function parseCur(s){
+  if(!s)return 0;
+  return parseFloat(s.replace(/\./g,'').replace(',','.'))||0;
+}
+function fmtCur(n){
+  return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+/* ══════════════════════════════════════════
+   RADIO
+══════════════════════════════════════════ */
+function selRadio(name,val,lbl){
+  document.querySelectorAll('[name="'+name+'"]').forEach(r=>{
+    r.closest('.ropt').classList.remove('sel');
+  });
+  lbl.classList.add('sel');
+  lbl.querySelector('input').checked=true;
+}
+
+/* ══════════════════════════════════════════
+   CONDITIONAL — REGIME
+══════════════════════════════════════════ */
+function toggleRegime(){
+  const v=document.getElementById('ecivil').value;
+  const show=v==='Casado(a)'||v==='União Estável';
+  document.getElementById('regime-wrap').style.display=show?'block':'none';
+}
+
+/* ══════════════════════════════════════════
+   DYNAMIC ROWS — FAMÍLIA
+══════════════════════════════════════════ */
+function addFamilia(){
+  const id=uid('fam');
+  const div=document.createElement('div');
+  div.className='dyn-row';div.id=id;
+  div.innerHTML=`
+  <div class="drow-grid" style="grid-template-columns:2fr 1fr 1fr 1fr">
+    <div class="f"><label>Nome</label><input type="text" placeholder="Nome completo"></div>
+    <div class="f"><label>Parentesco</label>
+      <select>
+        <option>Cônjuge</option><option>Pai</option><option>Mãe</option>
+        <option>Filho(a)</option><option>Irmão/Irmã</option><option>Outro</option>
+      </select>
+    </div>
+    <div class="f"><label>Nascimento</label><input type="date"></div>
+    <div class="f"><label>Dep. IR</label>
+      <div class="rtoggle">
+        <label class="ropt" onclick="selRadioIn(this,'Sim','${id}','deir')"><input type="radio" name="${id}-deir" value="Sim"><span class="ropt-dot"></span>Sim</label>
+        <label class="ropt sel" onclick="selRadioIn(this,'Não','${id}','deir')"><input type="radio" name="${id}-deir" value="Não" checked><span class="ropt-dot"></span>Não</label>
+      </div>
+    </div>
+  </div>
+  <button class="del-btn" onclick="delRow('${id}','familia')">×</button>`;
+  document.getElementById('familia-list').appendChild(div);
+  syncEmpty('familia-list','familia-empty');
+}
+
+/* ══════════════════════════════════════════
+   DYNAMIC ROWS — OBJETIVOS
+══════════════════════════════════════════ */
+function addObjetivo(){
+  const id=uid('obj');
+  const div=document.createElement('div');
+  div.className='dyn-row';div.id=id;
+  div.innerHTML=`
+  <div class="drow-grid" style="grid-template-columns:2fr 1fr 1fr">
+    <div class="f"><label>Descrição</label><input type="text" placeholder="Ex: Carro, Imóvel, Viagem…"></div>
+    <div class="f"><label>Idade alvo</label><input type="number" placeholder="45" min="18" max="99"></div>
+    <div class="f"><label>Forma</label>
+      <select onchange="toggleObjParcela(this,'${id}')">
+        <option value="avista">À vista</option>
+        <option value="parcelado">Parcelado</option>
+      </select>
+    </div>
+  </div>
+  <div class="drow-grid" style="grid-template-columns:1fr 1fr;margin-top:10px" id="${id}-parcela" style="display:none">
+    <div class="f"><label>Valor / Parcela (R$)</label><input type="text" placeholder="1.000,00" oninput="maskCurrency(this)"></div>
+    <div class="f"><label>Prazo</label>
+      <select><option>1 ano</option><option>2 anos</option><option>3 anos</option><option>5 anos</option><option>7 anos</option><option>10 anos</option><option>15 anos</option><option>20 anos</option></select>
+    </div>
+  </div>
+  <button class="del-btn" onclick="delRow('${id}','obj')">×</button>`;
+  document.getElementById('obj-list').appendChild(div);
+  syncEmpty('obj-list','obj-empty');
+}
+
+function toggleObjParcela(sel,id){
+  const wrap=document.getElementById(id+'-parcela');
+  if(wrap) wrap.style.display=sel.value==='parcelado'?'grid':'none';
+}
+
+/* ══════════════════════════════════════════
+   DYNAMIC ROWS — RENDAS
+══════════════════════════════════════════ */
+function addRenda(){
+  const id=uid('renda');
+  const div=document.createElement('div');
+  div.className='dyn-row';div.id=id;
+  div.innerHTML=`
+  <div class="drow-grid" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="f"><label>Titular</label><input type="text" placeholder="Você ou cônjuge"></div>
+    <div class="f"><label>Tipo</label>
+      <select>
+        <option>Salário CLT</option><option>Pró-labore</option><option>Dividendos</option>
+        <option>Aluguel</option><option>Pensão/Aposentadoria</option><option>Autônomo/Freelance</option><option>Outro</option>
+      </select>
+    </div>
+    <div class="f"><label>Valor Mensal (R$)</label><input type="text" placeholder="0,00" oninput="maskCurrency(this);calcTotals()"></div>
+  </div>
+  <button class="del-btn" onclick="delRow('${id}','renda');calcTotals()">×</button>`;
+  document.getElementById('renda-list').appendChild(div);
+  syncEmpty('renda-list','renda-empty');
+  calcTotals();
+}
+
+/* ══════════════════════════════════════════
+   DYNAMIC ROWS — DESPESAS
+══════════════════════════════════════════ */
+function addDespesa(){
+  const id=uid('desp');
+  const div=document.createElement('div');
+  div.className='dyn-row';div.id=id;
+  div.innerHTML=`
+  <div class="drow-grid" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="f"><label>Titular</label><input type="text" placeholder="Você ou cônjuge"></div>
+    <div class="f"><label>Categoria</label>
+      <select>
+        <option>Contas Fixas</option><option>Moradia/Aluguel</option>
+        <option>Alimentação</option><option>Saúde/Plano</option>
+        <option>Educação</option><option>Transporte</option>
+        <option>Lazer e Viagens</option><option>Vestuário</option>
+        <option>Financiamento</option><option>Outro</option>
+      </select>
+    </div>
+    <div class="f"><label>Valor Mensal (R$)</label><input type="text" placeholder="0,00" oninput="maskCurrency(this);calcTotals()"></div>
+  </div>
+  <button class="del-btn" onclick="delRow('${id}','desp');calcTotals()">×</button>`;
+  document.getElementById('desp-list').appendChild(div);
+  syncEmpty('desp-list','desp-empty');
+  calcTotals();
+}
+
+/* totals */
+function calcTotals(){
+  let r=0,d=0;
+  document.querySelectorAll('#renda-list .dyn-row').forEach(row=>{
+    const inputs=row.querySelectorAll('input[type=text]');
+    inputs.forEach(i=>{ if(i.placeholder.includes('0,00')) r+=parseCur(i.value); });
+  });
+  document.querySelectorAll('#desp-list .dyn-row').forEach(row=>{
+    const inputs=row.querySelectorAll('input[type=text]');
+    inputs.forEach(i=>{ if(i.placeholder.includes('0,00')) d+=parseCur(i.value); });
+  });
+  document.getElementById('renda-total').textContent=fmtCur(r);
+  document.getElementById('desp-total').textContent=fmtCur(d);
+  const sal=r-d;
+  const sv=document.getElementById('saldo-val');
+  sv.textContent=fmtCur(Math.abs(sal));
+  sv.className='saldo-val'+(sal>=0?' pos':' neg');
+  if(sal<0) sv.textContent='− '+fmtCur(Math.abs(sal));
+}
+
+/* ══════════════════════════════════════════
+   DYNAMIC ROWS — PATRIMÔNIO
+══════════════════════════════════════════ */
+function addInvNac(){
+  const id=uid('invnac');
+  const div=document.createElement('div');
+  div.className='dyn-row';div.id=id;
+  div.innerHTML=`
+  <div class="drow-grid" style="grid-template-columns:1fr 1fr 1fr 1fr">
+    <div class="f"><label>Tipo</label>
+      <select>
+        <option>CDB</option><option>LCI/LCA</option><option>Tesouro Direto</option>
+        <option>Fundos</option><option>Ações</option><option>FIIs</option>
+        <option>Debentures</option><option>Poupança</option><option>Previdência</option><option>Outro</option>
+      </select>
+    </div>
+    <div class="f"><label>Instituição</label><input type="text" placeholder="Ex: XP, Itaú, BTG…"></div>
+    <div class="f"><label>Valor Atual (R$)</label><input type="text" placeholder="0,00" oninput="maskCurrency(this);calcInvNac()"></div>
+    <div class="f"><label>Ref. (mês/ano)</label><input type="month"></div>
+  </div>
+  <button class="del-btn" onclick="delRow('${id}','invnac');calcInvNac()">×</button>`;
+  document.getElementById('invnac-list').appendChild(div);
+  syncEmpty('invnac-list','invnac-empty');
+  calcInvNac();
+}
+function calcInvNac(){
+  let t=0;
+  document.querySelectorAll('#invnac-list .dyn-row').forEach(row=>{
+    row.querySelectorAll('input[type=text]').forEach(i=>{if(i.placeholder.includes('0,00'))t+=parseCur(i.value);});
+  });
+  document.getElementById('invnac-total').textContent=fmtCur(t);
+}
+
+function addInvGlo(){
+  const id=uid('invglo');
+  const div=document.createElement('div');
+  div.className='dyn-row';div.id=id;
+  div.innerHTML=`
+  <div class="drow-grid" style="grid-template-columns:1fr 1fr 1fr 1fr">
+    <div class="f"><label>Tipo</label>
+      <select><option>Ações</option><option>ETFs</option><option>REITs</option>
+      <option>Bonds</option><option>Fundos</option><option>Criptomoedas</option><option>Outro</option></select>
+    </div>
+    <div class="f"><label>Instituição / Corretora</label><input type="text" placeholder="Ex: Avenue, Passfolio…"></div>
+    <div class="f"><label>Moeda</label>
+      <select><option>USD</option><option>EUR</option><option>GBP</option><option>Outro</option></select>
+    </div>
+    <div class="f"><label>Valor</label><input type="text" placeholder="0,00" oninput="maskCurrency(this)"></div>
+  </div>
+  <button class="del-btn" onclick="delRow('${id}','invglo')">×</button>`;
+  document.getElementById('invglo-list').appendChild(div);
+  syncEmpty('invglo-list','invglo-empty');
+}
+
+function addImovel(){
+  const id=uid('imovel');
+  const div=document.createElement('div');
+  div.className='dyn-row';div.id=id;
+  div.innerHTML=`
+  <div class="drow-grid" style="grid-template-columns:2fr 1fr 1fr 1fr">
+    <div class="f"><label>Localização / Descrição</label><input type="text" placeholder="Ex: São Paulo — Apto Jardins"></div>
+    <div class="f"><label>Valor Estimado (R$)</label><input type="text" placeholder="0,00" oninput="maskCurrency(this);calcImoveis()"></div>
+    <div class="f"><label>Financiado</label>
+      <div class="rtoggle">
+        <label class="ropt" onclick="selRadioIn(this,'Sim','${id}','fin')"><input type="radio" name="${id}-fin" value="Sim"><span class="ropt-dot"></span>Sim</label>
+        <label class="ropt sel" onclick="selRadioIn(this,'Não','${id}','fin')"><input type="radio" name="${id}-fin" value="Não" checked><span class="ropt-dot"></span>Não</label>
+      </div>
+    </div>
+    <div class="f"><label>% Participação</label><input type="number" placeholder="100" min="1" max="100" value="100"></div>
+  </div>
+  <button class="del-btn" onclick="delRow('${id}','imovel');calcImoveis()">×</button>`;
+  document.getElementById('imovel-list').appendChild(div);
+  syncEmpty('imovel-list','imovel-empty');
+  calcImoveis();
+}
+function calcImoveis(){
+  let t=0;
+  document.querySelectorAll('#imovel-list .dyn-row').forEach(row=>{
+    let val=0, pct=100;
+    row.querySelectorAll('input').forEach(i=>{
+      if(i.placeholder.includes('0,00')) val=parseCur(i.value);
+      if(i.type==='number' && !i.placeholder.includes('0,00')) pct=parseFloat(i.value)||100;
+    });
+    t+=val*(pct/100);
+  });
+  document.getElementById('imovel-total').textContent=fmtCur(t);
+}
+
+function addVeiculo(){
+  const id=uid('veiculo');
+  const div=document.createElement('div');
+  div.className='dyn-row';div.id=id;
+  div.innerHTML=`
+  <div class="drow-grid" style="grid-template-columns:2fr 1fr 1fr">
+    <div class="f"><label>Descrição</label><input type="text" placeholder="Ex: Honda Civic 2022"></div>
+    <div class="f"><label>Valor de Mercado (R$)</label><input type="text" placeholder="0,00" oninput="maskCurrency(this)"></div>
+    <div class="f"><label>Financiado</label>
+      <div class="rtoggle">
+        <label class="ropt" onclick="selRadioIn(this,'Sim','${id}','vfin')"><input type="radio" name="${id}-vfin" value="Sim"><span class="ropt-dot"></span>Sim</label>
+        <label class="ropt sel" onclick="selRadioIn(this,'Não','${id}','vfin')"><input type="radio" name="${id}-vfin" value="Não" checked><span class="ropt-dot"></span>Não</label>
+      </div>
+    </div>
+  </div>
+  <button class="del-btn" onclick="delRow('${id}','veiculo')">×</button>`;
+  document.getElementById('veiculo-list').appendChild(div);
+  syncEmpty('veiculo-list','veiculo-empty');
+}
+
+function addSocietaria(){
+  const id=uid('soc');
+  const div=document.createElement('div');
+  div.className='dyn-row';div.id=id;
+  div.innerHTML=`
+  <div class="drow-grid" style="grid-template-columns:2fr 1fr 1fr 1fr">
+    <div class="f"><label>Razão Social / Empresa</label><input type="text" placeholder="Nome da empresa"></div>
+    <div class="f"><label>Setor</label>
+      <select><option>Tecnologia</option><option>Varejo</option><option>Saúde</option>
+      <option>Imobiliário</option><option>Agro</option><option>Indústria</option>
+      <option>Serviços</option><option>Financeiro</option><option>Outro</option></select>
+    </div>
+    <div class="f"><label>% Participação</label><input type="number" placeholder="50" min="0" max="100"></div>
+    <div class="f"><label>Valuation Estimado (R$)</label><input type="text" placeholder="0,00" oninput="maskCurrency(this)"></div>
+  </div>
+  <button class="del-btn" onclick="delRow('${id}','soc')">×</button>`;
+  document.getElementById('soc-list').appendChild(div);
+  syncEmpty('soc-list','soc-empty');
+}
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+function delRow(id, section){
+  const el=document.getElementById(id);
+  if(el){el.style.opacity='0';el.style.transform='scale(.97)';el.style.transition='all .2s';setTimeout(()=>{el.remove();syncEmpty(section+'-list',section+'-empty');},200);}
+}
+
+function syncEmpty(listId,emptyId){
+  const list=document.getElementById(listId);
+  const empty=document.getElementById(emptyId);
+  if(list&&empty) empty.style.display=list.children.length===0?'block':'none';
+}
+
+function selRadioIn(lbl,val,id,group){
+  document.querySelectorAll('[name="'+id+'-'+group+'"]').forEach(r=>{
+    r.closest('.ropt').classList.remove('sel');
+  });
+  lbl.classList.add('sel');
+}
+
+/* ══════════════════════════════════════════
+   PAT TABS
+══════════════════════════════════════════ */
+function switchTab(name){
+  document.querySelectorAll('.pat-tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.pat-panel').forEach(p=>p.classList.remove('on'));
+  event.target.classList.add('on');
+  document.getElementById('pat-'+name).classList.add('on');
+}
+
+/* ══════════════════════════════════════════
+   PDF BUILDER — coleta todos os dados e monta o documento imprimível
+══════════════════════════════════════════ */
+function getVal(id){return document.getElementById(id)?.value||'—';}
+function getRadioV(name){const c=document.querySelector('[name="'+name+'"]:checked');return c?c.value:'—';}
+function rowsOf(lid){return Array.from(document.querySelectorAll('#'+lid+' .dyn-row'));}
+function fmtDate(s){if(!s||s==='—')return '—';try{return new Date(s+'T12:00:00').toLocaleDateString('pt-BR')}catch(e){return s;}}
+
+function buildPDF(){
+  const now=new Date();
+  const dt=now.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+
+  const nome=getVal('nome'),cpf=getVal('cpf'),nasc=fmtDate(getVal('nasc'));
+  const cel=getVal('cel'),email=getVal('email'),prof=getVal('prof')||'—';
+  const ecivil=getVal('ecivil')||'—',regime=getVal('regime')||'Não se aplica';
+  const cidadania=getRadioV('cidadania'),saida=getRadioV('saida');
+  const esporte=getVal('esporte')||'—',hobby=getVal('hobby')||'—';
+
+  /* família */
+  const famRows=rowsOf('familia-list');
+  let famHTML=famRows.length?'':'<p class="pdf-empty">Nenhum membro informado.</p>';
+  if(famRows.length){
+    famHTML='<table class="pdf-table"><thead><tr><th>Nome</th><th>Parentesco</th><th>Nascimento</th><th>Dep. IR</th></tr></thead><tbody>';
+    famRows.forEach(r=>{
+      const inps=r.querySelectorAll('input:not([type=radio])');
+      const sel=r.querySelector('select');
+      const dep=r.querySelector('[type=radio]:checked')?.value||'Não';
+      famHTML+=`<tr><td>${inps[0]?.value||'—'}</td><td>${sel?.options[sel.selectedIndex]?.text||'—'}</td><td>${fmtDate(inps[1]?.value)}</td><td>${dep}</td></tr>`;
+    });famHTML+='</tbody></table>';
+  }
+
+  const aposIdade=getVal('apos-idade')||'—',aposRenda=getVal('apos-renda')||'—',aposVida=getVal('apos-vida')||'—';
+
+  /* objetivos */
+  const objRows=rowsOf('obj-list');
+  let objHTML=objRows.length?'':'<p class="pdf-empty">Nenhum objetivo informado.</p>';
+  if(objRows.length){
+    objHTML='<table class="pdf-table"><thead><tr><th>Descrição</th><th>Idade Alvo</th><th>Forma</th><th>Valor / Parcela</th><th>Prazo</th></tr></thead><tbody>';
+    objRows.forEach(r=>{
+      const inps=r.querySelectorAll('input:not([type=radio])');
+      const sels=r.querySelectorAll('select');
+      objHTML+=`<tr><td>${inps[0]?.value||'—'}</td><td>${inps[1]?.value||'—'} anos</td><td>${sels[0]?.options[sels[0].selectedIndex]?.text||'—'}</td><td>${inps[2]?.value?'R$ '+inps[2].value:'—'}</td><td>${sels[1]?.options[sels[1].selectedIndex]?.text||'—'}</td></tr>`;
+    });objHTML+='</tbody></table>';
+  }
+
+  /* rendas */
+  const rendaRows=rowsOf('renda-list');
+  let rendaHTML=rendaRows.length?'':'<p class="pdf-empty">Nenhuma renda informada.</p>';
+  if(rendaRows.length){
+    rendaHTML='<table class="pdf-table"><thead><tr><th>Titular</th><th>Tipo</th><th>Valor Mensal</th></tr></thead><tbody>';
+    rendaRows.forEach(r=>{
+      const inps=r.querySelectorAll('input:not([type=radio])');
+      const sel=r.querySelector('select');
+      rendaHTML+=`<tr><td>${inps[0]?.value||'—'}</td><td>${sel?.options[sel.selectedIndex]?.text||'—'}</td><td>${inps[1]?.value?'R$ '+inps[1].value:'—'}</td></tr>`;
+    });rendaHTML+='</tbody></table>';
+  }
+  const totalRenda=document.getElementById('renda-total').textContent;
+
+  /* despesas */
+  const despRows=rowsOf('desp-list');
+  let despHTML=despRows.length?'':'<p class="pdf-empty">Nenhuma despesa informada.</p>';
+  if(despRows.length){
+    despHTML='<table class="pdf-table"><thead><tr><th>Titular</th><th>Categoria</th><th>Valor Mensal</th></tr></thead><tbody>';
+    despRows.forEach(r=>{
+      const inps=r.querySelectorAll('input:not([type=radio])');
+      const sel=r.querySelector('select');
+      despHTML+=`<tr><td>${inps[0]?.value||'—'}</td><td>${sel?.options[sel.selectedIndex]?.text||'—'}</td><td>${inps[1]?.value?'R$ '+inps[1].value:'—'}</td></tr>`;
+    });despHTML+='</tbody></table>';
+  }
+  const totalDesp=document.getElementById('desp-total').textContent;
+  const saldoEl=document.getElementById('saldo-val');
+  const saldoVal=saldoEl.textContent,saldoPos=saldoEl.classList.contains('pos');
+
+  /* inv nacionais */
+  const invNacRows=rowsOf('invnac-list');
+  let invNacHTML=invNacRows.length?'':'<p class="pdf-empty">Nenhum investimento informado.</p>';
+  if(invNacRows.length){
+    invNacHTML='<table class="pdf-table"><thead><tr><th>Tipo</th><th>Instituição</th><th>Valor</th><th>Referência</th></tr></thead><tbody>';
+    invNacRows.forEach(r=>{
+      const sels=r.querySelectorAll('select');
+      const inps=r.querySelectorAll('input');
+      invNacHTML+=`<tr><td>${sels[0]?.options[sels[0].selectedIndex]?.text||'—'}</td><td>${inps[0]?.value||'—'}</td><td>${inps[1]?.value?'R$ '+inps[1].value:'—'}</td><td>${inps[2]?.value||'—'}</td></tr>`;
+    });invNacHTML+='</tbody></table>';
+  }
+  const totalInvNac=document.getElementById('invnac-total').textContent;
+
+  /* inv globais */
+  const invGloRows=rowsOf('invglo-list');
+  let invGloHTML=invGloRows.length?'':'<p class="pdf-empty">Nenhum investimento global informado.</p>';
+  if(invGloRows.length){
+    invGloHTML='<table class="pdf-table"><thead><tr><th>Tipo</th><th>Instituição</th><th>Moeda</th><th>Valor</th></tr></thead><tbody>';
+    invGloRows.forEach(r=>{
+      const sels=r.querySelectorAll('select');
+      const inps=r.querySelectorAll('input');
+      invGloHTML+=`<tr><td>${sels[0]?.options[sels[0].selectedIndex]?.text||'—'}</td><td>${inps[0]?.value||'—'}</td><td>${sels[1]?.options[sels[1].selectedIndex]?.text||'—'}</td><td>${inps[1]?.value||'—'}</td></tr>`;
+    });invGloHTML+='</tbody></table>';
+  }
+
+  /* imóveis */
+  const imovelRows=rowsOf('imovel-list');
+  let imovelHTML=imovelRows.length?'':'<p class="pdf-empty">Nenhum imóvel informado.</p>';
+  if(imovelRows.length){
+    imovelHTML='<table class="pdf-table"><thead><tr><th>Localização</th><th>Valor Estimado</th><th>Financiado</th><th>% Participação</th></tr></thead><tbody>';
+    imovelRows.forEach(r=>{
+      const inps=r.querySelectorAll('input:not([type=radio])');
+      const fin=r.querySelector('[type=radio]:checked')?.value||'Não';
+      imovelHTML+=`<tr><td>${inps[0]?.value||'—'}</td><td>${inps[1]?.value?'R$ '+inps[1].value:'—'}</td><td>${fin}</td><td>${inps[2]?.value||'100'}%</td></tr>`;
+    });imovelHTML+='</tbody></table>';
+  }
+  const totalImoveis=document.getElementById('imovel-total').textContent;
+
+  /* veículos */
+  const veiculoRows=rowsOf('veiculo-list');
+  let veiculoHTML=veiculoRows.length?'':'<p class="pdf-empty">Nenhum veículo informado.</p>';
+  if(veiculoRows.length){
+    veiculoHTML='<table class="pdf-table"><thead><tr><th>Descrição</th><th>Valor de Mercado</th><th>Financiado</th></tr></thead><tbody>';
+    veiculoRows.forEach(r=>{
+      const inps=r.querySelectorAll('input:not([type=radio])');
+      const fin=r.querySelector('[type=radio]:checked')?.value||'Não';
+      veiculoHTML+=`<tr><td>${inps[0]?.value||'—'}</td><td>${inps[1]?.value?'R$ '+inps[1].value:'—'}</td><td>${fin}</td></tr>`;
+    });veiculoHTML+='</tbody></table>';
+  }
+
+  /* participações */
+  const socRows=rowsOf('soc-list');
+  let socHTML=socRows.length?'':'<p class="pdf-empty">Nenhuma participação informada.</p>';
+  if(socRows.length){
+    socHTML='<table class="pdf-table"><thead><tr><th>Empresa</th><th>Setor</th><th>% Participação</th><th>Valuation</th></tr></thead><tbody>';
+    socRows.forEach(r=>{
+      const sels=r.querySelectorAll('select');
+      const inps=r.querySelectorAll('input');
+      socHTML+=`<tr><td>${inps[0]?.value||'—'}</td><td>${sels[0]?.options[sels[0].selectedIndex]?.text||'—'}</td><td>${inps[1]?.value||'—'}%</td><td>${inps[2]?.value?'R$ '+inps[2].value:'—'}</td></tr>`;
+    });socHTML+='</tbody></table>';
+  }
+
+  /* monta o documento */
+  document.getElementById('pdf-view').innerHTML=`
+<div class="pdf-page">
+  <div class="pdf-header">
+    <div>
+      <div class="pdf-logo">WFLOW</div>
+      <div class="pdf-tagline">Assessoria de Investimentos &nbsp;·&nbsp; Credenciada à XP Investimentos</div>
+    </div>
+    <div class="pdf-meta"><strong>Mapeamento Financeiro</strong><br>Preenchido em ${dt}<br>CNPJ 15.105.235/0001-15</div>
+  </div>
+
+  <div class="pdf-section">
+    <div class="pdf-sec-title">Dados Pessoais</div>
+    <div class="pdf-grid">
+      <div class="pdf-field"><label>Nome Completo</label><span>${nome}</span></div>
+      <div class="pdf-field"><label>CPF</label><span>${cpf}</span></div>
+      <div class="pdf-field"><label>Data de Nascimento</label><span>${nasc}</span></div>
+      <div class="pdf-field"><label>Celular</label><span>${cel}</span></div>
+      <div class="pdf-field"><label>E-mail</label><span>${email}</span></div>
+      <div class="pdf-field"><label>Profissão</label><span>${prof}</span></div>
+      <div class="pdf-field"><label>Estado Civil</label><span>${ecivil}</span></div>
+      <div class="pdf-field"><label>Regime de Bens</label><span>${regime}</span></div>
+      <div class="pdf-field"><label>Dupla Cidadania</label><span>${cidadania}</span></div>
+      <div class="pdf-field"><label>Saída Fiscal do Brasil</label><span>${saida}</span></div>
+      <div class="pdf-field"><label>Esporte Favorito</label><span>${esporte}</span></div>
+      <div class="pdf-field"><label>Hobby</label><span>${hobby}</span></div>
+    </div>
+  </div>
+
+  <div class="pdf-section">
+    <div class="pdf-sec-title">Estrutura Familiar</div>${famHTML}
+  </div>
+
+  <div class="pdf-section pdf-page-break">
+    <div class="pdf-sec-title">Objetivos — Aposentadoria</div>
+    <div class="pdf-grid g3">
+      <div class="pdf-field"><label>Idade Pretendida</label><span>${aposIdade} anos</span></div>
+      <div class="pdf-field"><label>Renda Mensal Desejada</label><span>R$ ${aposRenda}</span></div>
+      <div class="pdf-field"><label>Expectativa de Vida</label><span>${aposVida} anos</span></div>
+    </div>
+  </div>
+
+  <div class="pdf-section">
+    <div class="pdf-sec-title">Objetivos Secundários</div>${objHTML}
+  </div>
+
+  <div class="pdf-section">
+    <div class="pdf-sec-title">Rendas Mensais</div>${rendaHTML}
+    <div class="pdf-total"><span class="pdf-total-lbl">Total de Rendas</span><span class="pdf-total-val">${totalRenda}</span></div>
+  </div>
+
+  <div class="pdf-section">
+    <div class="pdf-sec-title">Despesas Mensais</div>${despHTML}
+    <div class="pdf-total"><span class="pdf-total-lbl">Total de Despesas</span><span class="pdf-total-val">${totalDesp}</span></div>
+    <div class="pdf-saldo">
+      <span class="pdf-total-lbl">Saldo Mensal Estimado</span>
+      <span class="pdf-total-val" style="color:${saldoPos?'#4E8A65':'#C0503E'}">${saldoVal}</span>
+    </div>
+  </div>
+
+  <div class="pdf-section pdf-page-break">
+    <div class="pdf-sec-title">Investimentos Nacionais</div>${invNacHTML}
+    <div class="pdf-total"><span class="pdf-total-lbl">Total Investimentos Nacionais</span><span class="pdf-total-val">${totalInvNac}</span></div>
+  </div>
+
+  <div class="pdf-section">
+    <div class="pdf-sec-title">Investimentos Globais</div>${invGloHTML}
+  </div>
+
+  <div class="pdf-section">
+    <div class="pdf-sec-title">Imóveis</div>${imovelHTML}
+    <div class="pdf-total"><span class="pdf-total-lbl">Total em Imóveis</span><span class="pdf-total-val">${totalImoveis}</span></div>
+  </div>
+
+  <div class="pdf-section">
+    <div class="pdf-sec-title">Veículos</div>${veiculoHTML}
+  </div>
+
+  <div class="pdf-section">
+    <div class="pdf-sec-title">Participações Societárias</div>${socHTML}
+  </div>
+
+  <div class="pdf-footer">
+    As informações contidas neste documento são de caráter estritamente confidencial, destinadas exclusivamente ao uso interno da WFLOW para fins de planejamento financeiro personalizado. A WFLOW é registrada na CVM conforme Resolução 178/23, CNPJ 15.105.235/0001-15. O investimento em ações envolve riscos e rentabilidade passada não garante resultados futuros. Para reclamações, Ouvidoria XP: 0800 722 3730. &nbsp;·&nbsp; Documento gerado em ${dt}.
+  </div>
+</div>`;
+
+  document.getElementById('resumo-dados').innerHTML=
+    `<b>Nome:</b> ${nome}<br><b>E-mail:</b> ${email}<br><b>Celular:</b> ${cel}<br>`+
+    `<b>Total de rendas:</b> ${totalRenda}<br><b>Total de despesas:</b> ${totalDesp}<br>`+
+    `<b>Investimentos nacionais:</b> ${totalInvNac}<br><b>Total em imóveis:</b> ${totalImoveis}`;
+}
+
+/* init */
+showScreen(0);
+</script>
+</body>
+</html>
